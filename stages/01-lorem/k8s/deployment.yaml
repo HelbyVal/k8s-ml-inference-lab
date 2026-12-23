@@ -2,7 +2,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: inference-api
-  namespace: ml-inference-student1
+  namespace: ml-inference-student15
 spec:
   replicas: 1
   selector:
@@ -15,7 +15,12 @@ spec:
     spec:
       containers:
         - name: inference-api
-          image: inference-api:v1.0
-          imagePullPolicy: Never
+          image: inference-api:v2.0
           ports:
             - containerPort: 8000
+          readinessProbe: # <----------
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 3
+            periodSeconds: 5
