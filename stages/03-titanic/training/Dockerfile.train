@@ -6,6 +6,6 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
 COPY train.py .
-COPY data_train.csv .
+COPY titanic_train.csv .
 
 CMD ["python", "train.py"]
